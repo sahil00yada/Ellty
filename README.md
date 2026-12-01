@@ -1,55 +1,29 @@
-# React + TypeScript + Vite
+# Page Selector: Animated Checkbox Component
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript implementation of a "select pages" panel with custom multi-stage checkbox animations.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- A list of pages, each with a custom checkbox, plus an **"All pages"** master toggle that stays in sync with the individual selections
+- **Staged animations**: instead of a plain on/off toggle, each checkbox steps through a sequence of visual states (outline → tick fading in → blue tick → filled blue background), and deselecting plays a separate reverse sequence
+- Selecting "All pages" animates every checkbox in parallel
+- A **Done** button with hover and active states that returns the selected pages
 
-## Expanding the ESLint configuration
+## How it works
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Each checkbox's visual state is held in a `Record<pageNumber, stage>` map. Selecting or deselecting walks the stage array with timed `setTimeout` steps (120 ms per stage), and the selection state is committed only once the animation finishes, so the UI never shows a half-applied selection. Tailwind classes are derived from the current stage, which keeps the animation logic declarative.
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Tech stack
+
+React 19 · TypeScript · Vite · Tailwind CSS v4 · lucide-react
+
+## Run locally
+
+```bash
+git clone https://github.com/sahil00yada/Ellty.git
+cd Ellty
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
-# Ellty
+Open http://localhost:5173.
